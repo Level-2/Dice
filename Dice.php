@@ -217,7 +217,7 @@ class Dice {
 
 			$class = $type instanceof \ReflectionNamedType && !$type->isBuiltIn() ? $type->getName() : null;
 
-			$paramInfo[] = [$class, $param, isset($rule['substitutions']) && array_key_exists($class, $rule['substitutions'])];
+			$paramInfo[] = [$class, $param, $class !== null && isset($rule['substitutions']) && array_key_exists($class, $rule['substitutions'])];
 		}
 
 		// Return a closure that uses the cached information to generate the arguments for the method
